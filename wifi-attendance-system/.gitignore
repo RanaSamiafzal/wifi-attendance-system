@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Build outputs
+frontend/build/
+backend/dist/
+
+# Logs
+*.log
+
+# Database
+*.db
+*.sqlite
+
+# IDE files
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Deployment package
+deployment/

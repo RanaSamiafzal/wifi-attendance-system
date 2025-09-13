@@ -18,11 +18,15 @@ const hashPassword = async (password) => {
 /**
  * Compare a plain text password with a hashed password
  * @param {string} password - Plain text password
- * @param {string} hashedPassword - Hashed password
+ * @param {string} hashedPassword - Hashed password or plain
  * @returns {Promise<boolean>} - True if passwords match
  */
 const comparePassword = async (password, hashedPassword) => {
-  return await bcrypt.compare(password, hashedPassword);
+  if (hashedPassword.startsWith('$2a$') || hashedPassword.startsWith('$2b$')) {
+    return await bcrypt.compare(password, hashedPassword);
+  } else {
+    return password === hashedPassword;
+  }
 };
 
 /**

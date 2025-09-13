@@ -360,7 +360,7 @@
 
 
 // // NOTE ! :
-// console.log(Array.from({name:"SamiAfzal"})); // return undefined Why ?oit is an interesting case for interview point of view 
+// console.log(Array.from({name:"SamiAfzal"})); // return undefined Why ? it is an interesting case for interview point of view 
 
 
 // // of() method ;

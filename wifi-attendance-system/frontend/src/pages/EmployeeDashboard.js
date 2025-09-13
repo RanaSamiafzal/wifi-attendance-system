@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 
 const EmployeeDashboard = () => {
   const [employee, setEmployee] = useState(null);
@@ -7,15 +8,15 @@ const EmployeeDashboard = () => {
   const [todayAttendance, setTodayAttendance] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchDashboardData = async () => {
       try {
-        // Get token from localStorage
         const token = localStorage.getItem('token');
-        
+
         if (!token) {
-          window.location.href = '/';
+          navigate('/'); // ✅ go back to login
           return;
         }
 
@@ -41,13 +42,14 @@ const EmployeeDashboard = () => {
     };
 
     fetchDashboardData();
-  }, []);
+  }, [navigate]);
 
   const handleMarkAttendance = async () => {
     try {
       const response = await axios.post('/api/attendance/manual');
       setTodayAttendance(response.data.data.attendance);
-      // Refresh attendance history
+
+      // Refresh history
       const historyResponse = await axios.get('/api/attendance/user');
       setAttendance(historyResponse.data.data.attendance);
     } catch (err) {
@@ -57,33 +59,15 @@ const EmployeeDashboard = () => {
 
   const handleLogout = () => {
     localStorage.removeItem('token');
-    window.location.href = '/';
+    navigate('/'); // ✅ use router navigation
   };
 
   if (loading) {
-    return (
-      <div style={{
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        height: '100vh'
-      }}>
-        <div>Loading...</div>
-      </div>
-    );
+    return <div style={{ textAlign: 'center', marginTop: '2rem' }}>Loading...</div>;
   }
 
   if (error) {
-    return (
-      <div style={{
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        height: '100vh'
-      }}>
-        <div style={{ color: 'red' }}>{error}</div>
-      </div>
-    );
+    return <div style={{ textAlign: 'center', marginTop: '2rem', color: 'red' }}>{error}</div>;
   }
 
   return (

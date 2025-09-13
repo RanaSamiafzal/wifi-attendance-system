@@ -27,6 +27,7 @@
   ],
   "author": "WiFi Attendance System Team",
   "license": "MIT",
+  "proxy": "http://localhost:3000",
   "browserslist": {
     "production": [
       ">0.2%",

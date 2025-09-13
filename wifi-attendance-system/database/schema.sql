@@ -37,7 +37,7 @@ CREATE TABLE attendance (
     location VARCHAR(255),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE,
-    INDEX idx_employee_date (employee_id, DATE(check_in_time)),
+    INDEX idx_employee_id (employee_id),
     INDEX idx_method (method)
 );
 

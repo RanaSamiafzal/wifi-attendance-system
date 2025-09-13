@@ -563,12 +563,288 @@
 
 
 
-let array = [
-  { car : "Civic",color :  "black",price : 1200000},
-  { car : "Civic",color :  "pink",price  : 1206000},
-  { car : "audi",color  :  "pink",price  : 3200000},
-  { car : "audi",color  :  "pink",price  : 1200500}
-]
+// let array = [
+//   { car : "Civic",color :  "black",price : 1200000},
+//   { car : "Civic",color :  "pink",price  : 1206000},
+//   { car : "audi",color  :  "pink",price  : 3200000},
+//   { car : "audi",color  :  "pink",price  : 1200500}
+// ]
+// let modelTracker = {};      // to store sum & count per model
+// let highestPrice = -Infinity; 
+// let highestPriceModel = "";
+// let highestPriceIndex = -1;
+
+
+// array.forEach((obj, index) => { 
+//   if (modelTracker[obj.car]) {
+//     modelTracker[obj.car].sum += obj.price;
+//     modelTracker[obj.car].count += 1;
+//   } else {
+//     modelTracker[obj.car] = { sum: obj.price, count: 1 };
+//   }
+//   if (obj.price > highestPrice) {
+//     highestPrice = obj.price;
+//     highestPriceModel = obj.car;
+//     highestPriceIndex = index;
+//   }})
+
+//   console.log("Model Tracker (sum & length):", modelTracker);
+//   console.log("Highest Price:", highestPrice);
+//   console.log("Highest Price Model:", highestPriceModel);
+//   console.log("Index of Highest Price Model:", highestPriceIndex);
+  
+
+
+// // ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+// // Tasks:
+// // Find the total cost of all items in the cart.
+// // Get the list of product names only (array of strings).
+// // Find the product with the highest price.
+// // Filter items where quantity > 1.
+
+
+// let cart = [
+//   { product: "Shirt", price: 1200, quantity: 2 },
+//   { product: "Jeans", price: 2500, quantity: 1 },
+//   { product: "Shoes", price: 4000, quantity: 1 },
+//   { product: "Cap", price: 500, quantity: 3 }
+// ];
+
+// function shoppingCart(cart){
+//   let totalCostOfItem = cart.reduce((sum,item) => sum + item.price *item.quantity,0)
+//   let productNames = cart.map(item => item.product) 
+//   let highestProduct = cart.reduce((max,item) => item.price > max.price? item : max)
+//   let  quantityHigherThanOne = cart.filter(item =>item.quantity >1)
+//   return {
+//     totalCostOfItem,
+//     productNames,
+//     highestProduct,
+//     quantityHigherThanOne
+//   }
+// }
+
+// console.log(shoppingCart(cart));
+
+
+
+// // ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+// // Tasks:
+// // Find the average marks of all students.
+// // Sort students in descending order of marks.
+// // Get only the names of students who scored above 80.
+// // Find the topper’s name using reduce().
+
+
+
+// let students = [
+//   { name: "Ali", marks: 78 },
+//   { name: "Sami", marks: 92 },
+//   { name: "Ahmed", marks: 65 },
+//   { name: "Zara", marks: 88 }
+// ];
+
+
+// function StudentClass(students) {
+//   // 1. Average marks
+//   let sum = students.reduce((sum, student) => sum + student.marks, 0);
+//   let average = sum / students.length;
+
+//   // 2. Sort descending by marks
+//   let sorted = [...students].sort((a, b) => b.marks - a.marks);
+
+//   // 3. Students who scored above 80 (names only)
+//   let above80 = students
+//     .filter(student => student.marks > 80)
+//     .map(student => student.name);
+
+//   // 4. Topper using reduce
+//   let topper = students.reduce((best, student) =>
+//     student.marks > best.marks ? student : best
+//   );
+
+//   return {
+//     average,
+//     sorted,
+//     above80,
+//     topper: topper.name
+//   };
+// }
+
+// // Logic 
+
+// // [...students] → Spread operator
+// // students is the original array.
+// // ...students spreads (copies) all elements into a new array.
+// // Why? Because .sort() changes (mutates) the array
+// // If we directly sort students, we lose the original order.
+// // By using [...students], we keep the original students safe.
+// // 2. .sort((a, b) => b.marks - a.marks)
+// // .sort() compares two elements at a time.
+// // Here a and b are two student objects from the array.
+// // 👉 Logic:
+// // If result < 0 → a comes before b.
+// // If result > 0 → b comes before a.
+// // 3. b.marks - a.marks
+// // Suppose we compare:
+// // a = { name: "Ali", marks: 78 }
+// // b = { name: "Sami", marks: 92 }
+// // b.marks - a.marks = 92 - 78 = 14 (positive number).
+// // Since result > 0 → put b before a → Sami comes before Ali.
+// // This ensures descending order (highest marks first).
+
+// // ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+// // Tasks:
+// // Filter movies released after 2010.
+// // Sort movies by rating (highest first).
+// // Extract only the movie titles in an array.
+// // Find the average rating of all movies.
+
+// let movies = [
+//   { title: "Inception", rating: 8.8, year: 2010 },
+//   { title: "Interstellar", rating: 8.6, year: 2014 },
+//   { title: "Tenet", rating: 7.5, year: 2020 },
+//   { title: "The Dark Knight", rating: 9.0, year: 2008 }
+// ];
+
+// function  cinemaFilter(movies){
+//   let movieAfter2010 =  movies.filter(item => item.year > 2010).map(item => item.title)
+//   let sortByRating = [...movies].sort((b,a)=>a.rating - b.rating)
+//   let MovieNames = movies.map(name => name.title)
+//   let sum = movies.reduce((sum, movie) => sum + movie.rating, 0);
+//     let averageRating = sum / movies.length;
+
+//   return { movieAfter2010,
+//     sortByRating,
+//     MovieNames,
+//     averageRating
+//    }
+// }
+
+// console.log(cinemaFilter(movies));
+
+
+// // ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+// // Tasks:
+// // Find all delivered orders.
+// // Find the total revenue from delivered orders.
+// // Check if any pending orders exist.
+// // Get an array of order IDs only.
+
+
+
+
+// let orders = [
+//   { id: 101, status: "delivered", amount: 5000 },
+//   { id: 102, status: "pending", amount: 2000 },
+//   { id: 104, status: "cancelled", amount: 3000 },
+//   { id: 104, status: "delivered", amount: 3500 },
+//   { id: 104, status: "pending", amount: 9000 }
+// ];
+
+
+// function ShopOrder(orders) {
+//   let deliveredOrdered = orders.filter(item => item.status == "delivered")
+//   let TotalRevenueFromDelivered = deliveredOrdered.reduce((sum,item)=> sum + item.amount,0)
+//   let pendingOrder = orders.filter(item => item.status == "pending")
+//   let orderIDonly = orders.map(item => item.id)
+
+//   return {
+//     deliveredOrdered ,
+//     TotalRevenueFromDelivered,
+//     pendingOrder,
+//     orderIDonly
+    
+//   }
+// }
+// console.log(ShopOrder(orders));
+
+
+
+
+
+
+// // ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+// // Tasks:
+// // Find the highest-paid employee.
+// // Increase every salary by 10% using map().
+// // Get a list of employees earning more than 50000.
+// // Find the average salary.
+
+
+
+
+// let employees = [
+//   { name: "Ali", salary: 40000 },
+//   { name: "Sara", salary: 60000 },
+//   { name: "Sami", salary: 55000 },
+//   { name: "Ayesha", salary: 75000 }
+// ];
+
+
+// function employeeSalary(employees){
+//   let highestPaidEmployee = employees.reduce((high,employee)=> employee.salary > high.salary? employee : high)
+//   let increment = employees.map( (increment) => increment.salary*0.10+increment.salary)
+//    // Full objects after increment
+//   let incrementedEmployeesWholeObject = employees.map(employee => ({
+//     ...employee, // keep the original properties (name, etc.)
+//     salary: employee.salary + employee.salary * 0.10 // increase by 10%
+//   }));
+
+
+//   let salaryMoreThan50K = employees.filter(employee => employee.salary > 50000)
+//   let sum = employees.reduce((sum,employee)=> sum + employee.salary,0)
+//   let averageSalary = sum/employees.length 
+
+//   return {
+//     highestPaidEmployee ,
+//     increment,
+//     incrementedEmployeesWholeObject,
+//     salaryMoreThan50K,
+//     averageSalary
+//   }
+// }
+// console.log(employeeSalary(employees));
+
+
+
+
+
+
+
+// // ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

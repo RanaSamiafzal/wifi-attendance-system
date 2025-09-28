@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Followers Card - API request</title>
+    <style>
+      body {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        padding: 20px;
+      }
+
+      .card {
+        width: 90%;
+        max-width: 280px;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        background: #fff;
+        text-align: center;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+      }
+      .user-img img {
+        border-radius: 50%;
+        border: 3px solid #4caf50;
+        margin-bottom: 15px;
+        width: 100px;
+        height: 100px;
+      }
+      .user-name {
+        font-size: 20px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 8px;
+      }
+      .user-followers {
+        font-size: 16px;
+        color: #fff;
+        padding: 6px 10px;
+        border-radius: 8px;
+        display: inline-block;
+        margin-top: 10px;
+      }
+      /*     
+    .card {
+      width: 250px;
+      padding: 20px;
+      margin: 20px auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      background: #fff;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+    .user-img img {
+      border-radius: 50%;
+      border: 3px solid #4CAF50;
+      margin-bottom: 15px;
+    }
+    .user-name {
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 8px;
+    }
+    .user-followers {
+      font-size: 16px;
+      color: #ffffff;
+      background: #f0f0f0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      display: inline-block;
+    } */
+    </style>
+  </head>
+  <body>
+    <script>
+      function createUserCard(apiUrl) {
+        const xhr = new XMLHttpRequest();
+        xhr.open("GET", apiUrl);
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState === 4 && xhr.status === 200) {
+            const user = JSON.parse(this.responseText);
+
+            // Card
+            let card = document.createElement("div");
+            card.className = "card";
+
+            // Image
+            let imgDiv = document.createElement("div");
+            imgDiv.className = "user-img";
+            let img = document.createElement("img");
+            img.src = user.avatar_url;
+            img.alt = user.name || "User Avatar";
+            img.height = 100;
+            img.width = 100;
+            imgDiv.appendChild(img);
+
+            // Name
+            let userNameDiv = document.createElement("div");
+            userNameDiv.className = "user-name";
+            userNameDiv.textContent = user.name || "No Name Found";
+
+            // Followers
+            let followersDiv = document.createElement("div");
+            followersDiv.className = "user-followers";
+            followersDiv.textContent = "Followers: " + (user.followers || 0);
+
+            // Dynamic color based on followers count
+            if (user.followers > 1000) {
+              followersDiv.style.backgroundColor = "green";
+            } else if (user.followers > 500) {
+              followersDiv.style.backgroundColor = "orange";
+            } else {
+              followersDiv.style.backgroundColor = "red";
+            }
+
+            // Append all
+            card.appendChild(imgDiv);
+            card.appendChild(userNameDiv);
+            card.appendChild(followersDiv);
+
+            // Add to body
+            document.body.appendChild(card);
+          }
+        };
+        xhr.send();
+      }
+
+      // Example usage:
+      createUserCard("https://api.github.com/users/RanaSamiafzal");
+      createUserCard("https://api.github.com/users/hiteshchoudhary");
+    </script>
+  </body>
+</html>

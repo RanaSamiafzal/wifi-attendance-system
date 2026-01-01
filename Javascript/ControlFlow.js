@@ -56,25 +56,25 @@
 
 
 
-let weeks = "Sunday" 
-switch (weeks) {
-    case "Wednesday":
-        console.log("Wednesday");
-        break;
-    case "Sunday":
-        console.log("Sunday");
-        break;
-    case "friday":
-        console.log("friday");
-        break;
-    case "Monday":
-        console.log("Monday");
-        break;
+// let weeks = "Sunday" 
+// switch (weeks) {
+//     case "Wednesday":
+//         console.log("Wednesday");
+//         break;
+//     case "Sunday":
+//         console.log("Sunday");
+//         break;
+//     case "friday":
+//         console.log("friday");
+//         break;
+//     case "Monday":
+//         console.log("Monday");
+//         break;
 
-    default:
-        console.log("error"); 
-        break;
-}
+//     default:
+//         console.log("error"); 
+//         break;
+// }
 
 
 

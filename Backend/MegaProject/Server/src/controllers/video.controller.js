@@ -5,6 +5,7 @@ import { ApiError } from "../utils/ApiError.js"
 import { ApiResponse } from "../utils/ApiResponse.js"
 import { asyncHandler } from "../utils/aysncHandler.js"
 import { uploadOnCloudinary } from "../utils/cloudinary.js"
+import { validationStatus } from "../utils/validationStatusCode.js"
 
 
 const getAllVideos = asyncHandler(async (req, res) => {
@@ -76,7 +77,7 @@ const getAllVideos = asyncHandler(async (req, res) => {
     return res
         .status(200)
         .json(
-            new ApiResponse(200, videos, "Videos fetched successfully")
+            new ApiResponse(validationStatus.ok, videos, "Videos fetched successfully")
         );
 
     // // Convert pagination values to numbers
@@ -134,7 +135,7 @@ const publishAVideo = asyncHandler(async (req, res) => {
     // TODO: get video, upload to cloudinary, create video
 
     if (!title || !description) {
-        throw new ApiError(400, "title and description  required!")
+        throw new ApiError(validationStatus.badRequest, "title and description  required!")
     }
 
     const videoLocalPath = req.files?.videoFile?.[0]?.path
@@ -142,18 +143,18 @@ const publishAVideo = asyncHandler(async (req, res) => {
 
 
     if (!videoLocalPath) {
-        throw new ApiError(400, "Video file is required");
+        throw new ApiError(validationStatus.badRequest, "Video file is required");
     }
 
 
     if (!thumbnailLocalPath) {
-        throw new ApiError(400, 'Thumbnail required')
+        throw new ApiError(validationStatus.badRequest, 'Thumbnail required')
     }
 
 
     const videoUpload = await uploadOnCloudinary(videoLocalPath, 'video')
     if (!videoUpload?.url) {
-        throw new ApiError(500, "Video upload failed");
+        throw new ApiError(validationStatus.internalError, "Video upload failed");
     }
 
 
@@ -161,7 +162,7 @@ const publishAVideo = asyncHandler(async (req, res) => {
     const thumbnailUpload = await uploadOnCloudinary(thumbnailLocalPath, "image");
 
     if (!thumbnailUpload?.url) {
-        throw new ApiError(500, 'thumbnail upload failed')
+        throw new ApiError(validationStatus.internalError, 'thumbnail upload failed')
     }
 
 
@@ -178,7 +179,7 @@ const publishAVideo = asyncHandler(async (req, res) => {
     })
 
     return res.status(201).json(
-        new ApiResponse(201, video, "Video published successfully")
+        new ApiResponse(validationStatus.created, video, "Video published successfully")
     );
 
 
@@ -190,7 +191,7 @@ const getVideoById = asyncHandler(async (req, res) => {
 
 
     if (!mongoose.Types.ObjectId.isValid(videoId)) {
-        throw new ApiError(400, 'Invalid video ID')
+        throw new ApiError(validationStatus.badRequest, 'Invalid video ID')
     }
 
     const video = await Video.findOne({
@@ -199,7 +200,7 @@ const getVideoById = asyncHandler(async (req, res) => {
     })
 
     if (!video) {
-        throw new ApiError(404, 'Video not found')
+        throw new ApiError(validationStatus.notFound, 'Video not found')
     }
 
     // doubt ?? 
@@ -209,7 +210,7 @@ const getVideoById = asyncHandler(async (req, res) => {
     return res
         .status(200)
         .json(
-            new ApiResponse(200, video, "Video fetched successfully")
+            new ApiResponse(validationStatus.ok, video, "Video fetched successfully")
         );
 
 })
@@ -221,18 +222,18 @@ const updateVideo = asyncHandler(async (req, res) => {
 
     //  Validate videoId
     if (!mongoose.Types.ObjectId.isValid(videoId)) {
-        throw new ApiError(400, "Invalid video ID");
+        throw new ApiError(validationStatus.badRequest, "Invalid video ID");
     }
 
     const video = await Video.findById(videoId)
 
     if (!video) {
-        throw new ApiError(400, 'Video not found')
+        throw new ApiError(validationStatus.badRequest, 'Video not found')
     }
 
     // Check authorization 
     if (video.owner.toString() !== req.user._id.toString()) {
-        throw new ApiError(403, 'Unauthorized request')
+        throw new ApiError(validationStatus.forbidden, 'Unauthorized request')
     }
 
     // updated text based data 
@@ -244,13 +245,13 @@ const updateVideo = asyncHandler(async (req, res) => {
     const thumbnailLocalPath = req.files?.thumbnail?.[0]?.path;
 
     if (!thumbnailLocalPath) {
-        throw new ApiError(40, 'Thumbnail file missing')
+        throw new ApiError(validationStatus.badRequest, 'Thumbnail file missing')
     }
 
     const thumbnailUpload = await uploadOnCloudinary(thumbnailLocalPath, 'image')
 
     if (!thumbnailUpload) {
-        throw new ApiError(400, 'Uploading thumbnail failed')
+        throw new ApiError(validationStatus.badRequest, 'Uploading thumbnail failed')
     }
 
 
@@ -259,7 +260,7 @@ const updateVideo = asyncHandler(async (req, res) => {
     return res
         .status(200)
         .json(
-            new ApiResponse(200, video, 'Video details updated successfully')
+            new ApiResponse(validationStatus.ok, video, 'Video details updated successfully')
         )
 })
 
@@ -270,7 +271,7 @@ const deleteVideo = asyncHandler(async (req, res) => {
 
     //  Validate videoId
     if (!mongoose.Types.ObjectId.isValid(videoId)) {
-        throw new ApiError(400, "Invalid video ID");
+        throw new ApiError(validationStatus.badRequest, "Invalid video ID");
     }
 
 
@@ -282,13 +283,13 @@ const deleteVideo = asyncHandler(async (req, res) => {
 
 
     if (!video) {
-        throw new ApiError(400, 'Video not found')
+        throw new ApiError(validationStatus.badRequest, 'Video not found')
     }
 
     return res
     .status(200)
     .json(
-        new ApiResponse(200,null,'Video deleted successfully')
+        new ApiResponse(validationStatus.ok,null,'Video deleted successfully')
     )
 
 
@@ -299,8 +300,9 @@ const togglePublishStatus = asyncHandler(async (req, res) => {
 
        //  Validate videoId
     if (!mongoose.Types.ObjectId.isValid(videoId)) {
-        throw new ApiError(400, "Invalid video ID");
+        throw new ApiError(validationStatus.badRequest, "Invalid video ID");
     }
+
 
 
     const video = await Video.findOne({
@@ -309,8 +311,9 @@ const togglePublishStatus = asyncHandler(async (req, res) => {
     })
 
        if (!video) {
-        throw new ApiError(400, 'Video not found OR Unauthorized')
+        throw new ApiError(validationError.notFound, 'Video not found OR Unauthorized')
     }
+
 
     // toggle  video status 
     video.isPublished = !video.isPublished
@@ -320,7 +323,7 @@ const togglePublishStatus = asyncHandler(async (req, res) => {
     return res
     .status(200)
     .json(
-        new ApiResponse(200, `Video ${video.isPublished ? "published" : "unpublished"} successfully`)
+        new ApiResponse(validationStatus.ok, `Video ${video.isPublished ? "published" : "unpublished"} successfully`)
     )
     
 })

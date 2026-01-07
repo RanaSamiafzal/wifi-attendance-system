@@ -19,7 +19,7 @@ router.use(verifyJWT) // apply JWT to all routes of video at once
 
 // publish a video 
 router.post(
-    '/',
+    '/publish',
     upload.fields([
         {
             name: 'videoFile',

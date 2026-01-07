@@ -4,6 +4,7 @@ import { Subscription } from "../models/subscription.model.js"
 import { ApiError } from "../utils/ApiError.js"
 import { ApiResponse } from "../utils/ApiResponse.js"
 import { asyncHandler } from "../utils/aysncHandler.js"
+import { validationStatus } from "../utils/validationStatusCode.js"
 
 
 const toggleSubscription = asyncHandler(async (req, res) => {
@@ -12,11 +13,11 @@ const toggleSubscription = asyncHandler(async (req, res) => {
     // TODO: toggle subscription
 
     if (!mongoose.Types.ObjectId.isValid(channelId)) {
-        throw new ApiError(400, 'Invalid Channel Id')
+        throw new ApiError(validationStatus.badRequest, 'Invalid Channel Id')
     }
 
     if (subscriberId.toString() === channelId.toString()) {
-        throw new ApiError(400, 'You cannot subscribe to your channel')
+        throw new ApiError(validationStatus.badRequest, 'You cannot subscribe to your channel')
     }
 
     const existingSubscription = await Subscription.findOne({
@@ -30,7 +31,7 @@ const toggleSubscription = asyncHandler(async (req, res) => {
         return res
             .status(200)
             .json(
-                new ApiResponse(200, null, 'Unsubscribed successfully')
+                new ApiResponse(validationStatus.ok, null, 'Unsubscribed successfully')
             )
     }
 
@@ -41,13 +42,13 @@ const toggleSubscription = asyncHandler(async (req, res) => {
     })
 
     if (!subscription) {
-        throw new ApiError(500, 'Something went wrong')
+        throw new ApiError(validationStatus.internalError, 'Something went wrong')
     }
 
     return res
         .status(201)
         .json(
-            new ApiResponse(201, subscription, 'Subscribed successfully')
+            new ApiResponse(validationStatus.created, subscription, 'Subscribed successfully')
         )
 
 })
@@ -59,7 +60,7 @@ const getUserChannelSubscribers = asyncHandler(async (req, res) => {
 
 
     if (!mongoose.Types.ObjectId.isValidObjectId(channelId)) {
-        throw new ApiError(400, 'Invalid Channel Id')
+        throw new ApiError(validationStatus.badRequest, 'Invalid Channel Id')
     }
 
 
@@ -114,7 +115,7 @@ const getUserChannelSubscribers = asyncHandler(async (req, res) => {
     return res
         .status(200)
         .json(
-            new ApiResponse(200, { subscribers, totalSubscriber }, 'Subscribers list fetched successfully')
+            new ApiResponse(validationStatus.ok, { subscribers, totalSubscriber }, 'Subscribers list fetched successfully')
         )
 
 })
@@ -124,7 +125,7 @@ const getSubscribedChannels = asyncHandler(async (req, res) => {
     const { subscriberId } = req.params
 
     if (!mongoose.Types.ObjectId.isValid(subscriberId)) {
-        throw new ApiError(400, 'Invalid subscriber Id')
+        throw new ApiError(validationStatus.badRequest, 'Invalid subscriber Id')
     }
 
     const channels = await Subscription.aggregate([
@@ -161,7 +162,7 @@ const getSubscribedChannels = asyncHandler(async (req, res) => {
     return res
         .status(200)
         .json(
-            new ApiResponse(200, channels, 'Subscribed Channel fetched successfully')
+            new ApiResponse(validationStatus.ok, channels, 'Subscribed Channel fetched successfully')
         )
 
 })

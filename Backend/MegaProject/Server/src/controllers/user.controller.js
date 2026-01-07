@@ -5,6 +5,7 @@ import { User } from "../models/user.model.js";
 import { uploadOnCloudinary } from "../utils/cloudinary.js";
 import jwt from "jsonwebtoken";
 import mongoose from "mongoose";
+import { validationStatus } from "../utils/validationStatusCode.js";
 
 const generateAccessAndRefreshTokens = async (userId) => {
     try {
@@ -28,7 +29,7 @@ const generateAccessAndRefreshTokens = async (userId) => {
         };
     } catch (error) {
         throw new ApiError(
-            500,
+            validationStatus.internalError,
             "Something went wrong while generating  refresh and access user token"
         );
     }
@@ -48,7 +49,7 @@ const registerUser = asyncHandler(async (req, res) => {
             field?.trim() === "";
         })
     ) {
-        throw new ApiError(400, "All fields are required");
+        throw new ApiError(validationStatus.badRequest, "All fields are required");
     }
 
     // Check the if its already existed : check with username , id
@@ -57,7 +58,7 @@ const registerUser = asyncHandler(async (req, res) => {
         $or: [{ username }, { email }],
     });
     if (existedUser) {
-        throw new ApiError(409, "User with Username and email already existed");
+        throw new ApiError(validationStatus.conflict, "User with Username and email already existed");
     }
     // OR
     // const ExistedUsername = User.findOne({ username })
@@ -90,7 +91,7 @@ const registerUser = asyncHandler(async (req, res) => {
     }
 
     if (!avatarLocalPath) {
-        throw new ApiError(400, "Avatar file is required");
+        throw new ApiError(validationStatus.badRequest, "Avatar file is required");
     }
 
     // upload them into cloudinary - avatar uploading check
@@ -98,7 +99,7 @@ const registerUser = asyncHandler(async (req, res) => {
     const coverImage = await uploadOnCloudinary(coverImageLocalPath);
 
     if (!avatar) {
-        throw new ApiError(400, "Avatar file is required");
+        throw new ApiError(validationStatus.badRequest, "Avatar file is required");
     }
 
     // create user object - create  entry in DB
@@ -118,7 +119,7 @@ const registerUser = asyncHandler(async (req, res) => {
     // check for user creation
     if (!createdUser) {
         throw new ApiError(
-            500,
+            validationStatus.internalError,
             "Something went wrong while registering the user  "
         );
     }
@@ -126,7 +127,7 @@ const registerUser = asyncHandler(async (req, res) => {
     // return response
     return res
         .status(201)
-        .json(new ApiResponse(200, createdUser, "User Created"));
+        .json(new ApiResponse(validationStatus.created, createdUser, "User Created"));
 });
 
 const loginUser = asyncHandler(async (req, res) => {
@@ -141,7 +142,7 @@ const loginUser = asyncHandler(async (req, res) => {
     const { email, username, password } = req.body;
 
     if (!username && !email) {
-        throw new ApiError(400, "username or email is required");
+        throw new ApiError(validationStatus.badRequest, "username or email is required");
     }
 
     const user = await User.findOne({
@@ -149,7 +150,7 @@ const loginUser = asyncHandler(async (req, res) => {
     });
 
     if (!user) {
-        throw new ApiError(404, "User does not exists ");
+        throw new ApiError(validationStatus.notFound, "User does not exists ");
     }
 
     // we already created this password check method in user model so in user instance we got this  method and using it to check
@@ -157,7 +158,7 @@ const loginUser = asyncHandler(async (req, res) => {
     const isPasswordValid = await user.isPasswordCorrect(password);
 
     if (!isPasswordValid) {
-        throw new ApiError(401, "Invalid user credentials");
+        throw new ApiError(validationStatus.unauthorized, "Invalid user credentials");
     }
 
     // generating tokens
@@ -195,7 +196,7 @@ const loginUser = asyncHandler(async (req, res) => {
         .cookie("refreshToken", String(refreshToken), options)
         .json(
             new ApiResponse(
-                200,
+                validationStatus.ok,
                 {
                     user: loggedInUser,
                     accessToken,
@@ -233,7 +234,7 @@ const logoutUser = asyncHandler(async (req, res) => {
         .status(200)
         .clearCookie("accessToken", options)
         .clearCookie("refreshToken", options)
-        .json(new ApiResponse(200, "User Logged Out"));
+        .json(new ApiResponse(validationStatus.ok, "User Logged Out"));
 });
 
 // now we create an endpoint for user that it will hit on that endpoint  when  access token is expired  so the user don't need to login every time
@@ -244,7 +245,7 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
         (await req.cookies.refreshToken) || req.body.refreshToken;
 
     if (!incomingRefreshToken) {
-        throw new ApiError(401, "Unauthorized request");
+        throw new ApiError(validationStatus.unauthorized, "Unauthorized request");
     }
 
     try {
@@ -256,11 +257,11 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
         const user = await User.findById(decodedToken?._id);
 
         if (!user) {
-            throw new ApiError(401, "Invalid refresh token");
+            throw new ApiError(validationStatus.unauthorized, "Invalid refresh token");
         }
 
         if (incomingRefreshToken !== user?.refreshToken) {
-            throw new ApiError(401, "Refresh Token is expired or Used");
+            throw new ApiError(validationStatus.unauthorized, "Refresh Token is expired or Used");
         }
 
         const options = {
@@ -277,13 +278,13 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
             .cookie("refreshToken", newRefreshToken, options)
             .json(
                 new ApiResponse(
-                    200,
+                    validationStatus.ok,
                     { accessToken, refreshToken: newRefreshToken },
                     "Access token refreshed Successfully"
                 )
             );
     } catch (error) {
-        throw new ApiError(401, error?.message || "Invalid refresh token");
+        throw new ApiError(validationStatus.unauthorized, error?.message || "Invalid refresh token");
     }
 });
 
@@ -299,7 +300,7 @@ const changeCurrentPassword = asyncHandler(async (req, res) => {
     const isPasswordCorrect = await user.isPasswordCorrect(oldPassword);
 
     if (!isPasswordCorrect) {
-        throw new ApiError(400, "Invalid Password");
+        throw new ApiError(validationStatus.badRequest, "Invalid Password");
     }
 
     user.password = newPassword;
@@ -309,13 +310,13 @@ const changeCurrentPassword = asyncHandler(async (req, res) => {
 
     return res
         .status(200)
-        .json(new ApiResponse(200, {}, "Password Changed Successfully"));
+        .json(new ApiResponse(validationStatus.ok, {}, "Password Changed Successfully"));
 });
 
 const getCurrentUser = asyncHandler(async (req, res) => {
     return res
         .status(200)
-        .json(new ApiResponse(200, req.user, "Current user fetch Successfully"));
+        .json(new ApiResponse(validationStatus.ok, req.user, "Current user fetch Successfully"));
 });
 
 // NOTE !  if we update a files than we have to built another controller or method
@@ -326,7 +327,7 @@ const updateAccountDetails = asyncHandler(async (read, res) => {
     const { fullname, email } = req.body;
 
     if (!fullname || !email) {
-        throw new ApiError(400, "All fields are required");
+        throw new ApiError(validationStatus.badRequest, "All fields are required");
     }
 
     // now updated that user and set the following fields
@@ -344,7 +345,7 @@ const updateAccountDetails = asyncHandler(async (read, res) => {
 
     return res
         .status(200)
-        .json(new ApiResponse(200, user, "Account Details updated Successfully"));
+        .json(new ApiResponse(validationStatus.ok, user, "Account Details updated Successfully"));
 
     // this method is for updating text based data
 });
@@ -353,13 +354,13 @@ const updateUserAvatar = asyncHandler(async (req, res) => {
     const avatarLocalPath = req.file?.path;
 
     if (!avatarLocalPath) {
-        throw new ApiError(400, "Avatar file is missing");
+        throw new ApiError(validationStatus.badRequest, "Avatar file is missing");
     }
     // file upload
     const avatar = await uploadOnCloudinary(avatarLocalPath);
 
     if (!avatar) {
-        throw new ApiError(400, "Something went wrong while uploading on avatar");
+        throw new ApiError(validationStatus.badRequest, "Something went wrong while uploading on avatar");
     }
 
     const user = await User.findByIdAndUpdate(
@@ -376,21 +377,21 @@ const updateUserAvatar = asyncHandler(async (req, res) => {
 
     return res
         .status(200)
-        .json(new ApiResponse(200, user, "Avatar Uploaded Successfully"));
+        .json(new ApiResponse(validationStatus.ok, user, "Avatar Uploaded Successfully"));
 });
 
 const updateUserCoverImage = asyncHandler(async (req, res) => {
     const coverImageLocalPath = req.file?.path;
 
     if (!coverImageLocalPath) {
-        throw new ApiError(400, "coverImage file is missing");
+        throw new ApiError(validationStatus.badRequest, "coverImage file is missing");
     }
     // file upload
     const coverImage = await uploadOnCloudinary(coverImageLocalPath);
 
     if (!coverImage) {
         throw new ApiError(
-            400,
+            validationStatus.badRequest,
             "Something went wrong while uploading an coverImage"
         );
     }
@@ -409,7 +410,7 @@ const updateUserCoverImage = asyncHandler(async (req, res) => {
 
     return res
         .status(200)
-        .json(new ApiResponse(200, user, "Avatar Uploaded Successfully"));
+        .json(new ApiResponse(validationStatus.ok, user, "Avatar Uploaded Successfully"));
 });
 
 const getUserChannelProfile = asyncHandler(async (req, res) => {
@@ -421,7 +422,7 @@ const getUserChannelProfile = asyncHandler(async (req, res) => {
     // so if the  params is empty or any username is not there
 
     if (!username) {
-        throw new ApiError(400, "Username is missing");
+        throw new ApiError(validationStatus.badRequest, "Username is missing");
     }
 
     // now write aggregate pipeline for that user
@@ -492,13 +493,13 @@ const getUserChannelProfile = asyncHandler(async (req, res) => {
 
 
     if(!Channel?.length){
-        throw new ApiError(404,"Channel does not exists")
+        throw new ApiError(validationStatus.notFound,"Channel does not exists")
     }
 
     return res
     .status(200)
     .json(
-        new ApiResponse(200,Channel[0],"User Channel fetched Successfully")
+        new ApiResponse(validationStatus.ok,Channel[0],"User Channel fetched Successfully")
     )
 
 });
@@ -554,7 +555,7 @@ const getWatchHistory = asyncHandler( async (req,res)=>{
     return res
     .status(200)
     .json(
-        new ApiResponse(200,user[0].watchHistory,'Watch Fetched successfully')
+        new ApiResponse(validationStatus.ok,user[0].watchHistory,'Watch Fetched successfully')
     )
 })
 

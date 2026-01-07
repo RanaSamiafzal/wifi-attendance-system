@@ -2,6 +2,7 @@ import { User } from "../models/user.model.js";
 import { ApiError } from "../utils/ApiError.js";
 import { asyncHandler } from "../utils/aysncHandler.js";
 import jwt from 'jsonwebtoken'
+import { validationStatus } from "../utils/validationStatusCode.js"
 
 
 export const verifyJWT = asyncHandler(async (req, _, next) => {
@@ -12,7 +13,7 @@ export const verifyJWT = asyncHandler(async (req, _, next) => {
         const token = req.cookies?.accessToken || req.header('Authorization')?.replace('Bearer ', '')
 
         if (!token) {
-            throw new ApiError(401, "Unauthorized request")
+            throw new ApiError(validationStatus.unauthorized, "Unauthorized request")
         }
 
         // console.log("COOKIE TOKEN:", req.cookies?.accessToken);
@@ -28,7 +29,7 @@ export const verifyJWT = asyncHandler(async (req, _, next) => {
         const user = await User.findById(decodeToken?._id).select('-password -refreshToken')
 
         if (!user) {
-            throw new ApiError(401, 'invalid access token')
+            throw new ApiError(validationStatus.unauthorized, 'invalid access token')
         }
 
         req.user = user;
@@ -38,6 +39,6 @@ export const verifyJWT = asyncHandler(async (req, _, next) => {
 
     } catch (error) {
 
-        throw new ApiError(401, error?.message || 'Invalid Access token')
+        throw new ApiError(validationStatus.unauthorized, error?.message || 'Invalid Access token')
     }
 })

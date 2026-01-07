@@ -43,11 +43,26 @@ app.use(cookieParser())
 import userRouter from './routes/user.routes.js'
 import videoRouter from './routes/video.routes.js'
 import subscriptionRouter from './routes/subscription.routes.js'
+import tweetRouter from './routes/tweet.routes.js'
+import LikeRouter from './routes/like.routes.js'
+import playListRouter from './routes/playlist.routes.js'
+import healthCheckRouter from './routes/healthCheck.routes.js'
+import dashboardRouter from './routes/dashboard.routes.js'
+import commentRouter from './routes/comment.routes.js'
+
+
+
 
 // routes deceleration
 app.use('/api/v1/users',userRouter)
 app.use('/api/v1/videos',videoRouter)
 app.use('/api/v1/subscription',subscriptionRouter)
+app.use('/api/v1/tweet',tweetRouter)
+app.use('/api/v1/like',LikeRouter)
+app.use('/api/v1/playlist',playListRouter)
+app.use('/api/v1/healthCheck',healthCheckRouter)
+app.use('/api/v1/dashboard',dashboardRouter)
+app.use('/api/v1/comment',commentRouter)
 
 
 export { app };

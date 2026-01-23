@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD with LocalStorage</title>
+</head>
+<body>
+    <h2>Contact Form</h2>
+  
+    <form id="userForm">
+      <label>Username:</label>
+      <input type="text" id="username" title="Enter your username" placeholder="Username" required><br><br>
+  
+      <label>Email:</label>
+      <input type="email" id="email" title="Enter your email address" placeholder="Email" required><br><br>
+  
+      <label>Phone:</label>
+      <input type="text" id="phone" title="Enter your phone number" placeholder="Phone" required><br><br>
+  
+      <label>Message:</label>
+      <textarea id="message" title="Enter your message" placeholder="Message" required></textarea><br><br>
+  
+      <button type="submit">Submit</button>
+    </form>
+    <h3>Saved Users</h3>
+    <table  border="1" id="userTable">
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Message</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+    </table>
+
+    <script src="script.js"></script>
+</body>
+</html>

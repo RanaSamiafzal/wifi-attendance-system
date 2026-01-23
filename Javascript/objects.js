@@ -39,11 +39,17 @@
 // const person2 = new Object();
 // person2.name = "Sara";
 // person2.age = 30;
+// console.log(person2);
+
 
 // // 3️⃣ Using Object.create()
 // const proto = { type: "Human" };
 // const person3 = Object.create(proto);
 // person3.name = "Ahmed";
+// console.log(person3);
+// console.log(proto);
+
+
 
 // // 4️⃣ Using a constructor function
 // function Person(name, age) {
@@ -51,6 +57,8 @@
 //     this.age = age;
 // }
 // const person4 = new Person("John", 35);
+// console.log(person4);
+
 
 // // 5️⃣ Using a class
 // class PersonClass {
@@ -60,6 +68,8 @@
 //     }
 // }
 // const person5 = new PersonClass("Emma", 28);
+// console.log(person5);
+
 
 
 
@@ -165,7 +175,7 @@
 // // 2.  we can also use the hasOwnProperty() method to check if the object has
 // //     the property or not
 // // 3 . there is a data type in javascript is symbol so we can also add the symbol to the objects 
-// //    there is an interview question in which they asked to add an symbol to thr objects 
+// //    there is an interview question in which they asked to add an symbol to their objects 
 
 // // example :
 
@@ -429,7 +439,7 @@
 // const obj3 = Object.assign(obj1 ,obj2 ); 
 // const obj4 = Object.assign({}, obj1 ,obj2);   // in this case the result is same but  
 // //  {}  it is the target and the  object 1 and object 2 are the source  it means that 
-// // the  Object,assign takes two parameter one us target and the other is source 
+// // the  Object,assign takes two parameter one is target and the other is source 
 
 
 // console.log(obj3); //  { a: 1, b: 2, c: 3, d: 4, e: 5, f: 6 }
@@ -509,7 +519,7 @@
 // // we noticed that when we apply the  object.keys() method it will combined all keys in an array 
 // // and display us So, then  we also apply loop on that keys of array and used on many things 
 
-// // some time we apply loop onto the array of objects and the final at the end the final result 
+// // some time we apply loop onto the array of objects and  at the end the final result 
 // // doest not exits 
 // // So, for overcome this problem we use another method called hasownproperty()
 

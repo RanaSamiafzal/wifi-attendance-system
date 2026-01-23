@@ -1,0 +1,517 @@
+{
+	"info": {
+		"_postman_id": "video-subscription-api-tests",
+		"name": "Video & Subscription API Tests",
+		"description": "Complete API test collection for Video and Subscription endpoints",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8000/api/v1",
+			"type": "string"
+		},
+		{
+			"key": "userAToken",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "userBToken",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "userAId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "userBId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "videoId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "channelId",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{userAToken}}",
+				"type": "string"
+			}
+		]
+	},
+	"item": [
+		{
+			"name": "Setup - User Registration & Login",
+			"item": [
+				{
+					"name": "Register User A",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    pm.environment.set('userAId', response.data._id);",
+									"    pm.environment.set('channelId', response.data._id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"testuserA\",\n    \"email\": \"testuserA@example.com\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/users/register",
+							"host": ["{{baseUrl}}"],
+							"path": ["users", "register"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login User A",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    pm.environment.set('userAToken', response.data.accessToken);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"testuserA@example.com\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/users/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["users", "login"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Register User B",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    pm.environment.set('userBId', response.data._id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"testuserB\",\n    \"email\": \"testuserB@example.com\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/users/register",
+							"host": ["{{baseUrl}}"],
+							"path": ["users", "register"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login User B",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    pm.environment.set('userBToken', response.data.accessToken);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"testuserB@example.com\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/users/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["users", "login"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Video APIs",
+			"item": [
+				{
+					"name": "POST - Publish Video",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{userAToken}}"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "Test Video Title",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Test Video Description",
+									"type": "text"
+								},
+								{
+									"key": "videoFile",
+									"type": "file",
+									"src": ""
+								},
+								{
+									"key": "thumbnail",
+									"type": "file",
+									"src": ""
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/videos/",
+							"host": ["{{baseUrl}}"],
+							"path": ["videos", ""]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET - Get All Videos",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{userAToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/videos/?page=1&limit=10",
+							"host": ["{{baseUrl}}"],
+							"path": ["videos", ""],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET - Get Video By ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{userAToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/videos/{{videoId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["videos", "{{videoId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PATCH - Update Video",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{userAToken}}"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "Updated Video Title",
+									"type": "text"
+								},
+								{
+									"key": "thumbnail",
+									"type": "file",
+									"src": ""
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/videos/{{videoId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["videos", "{{videoId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PATCH - Toggle Publish Status",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{userAToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/videos/{{videoId}}/toggle-publish",
+							"host": ["{{baseUrl}}"],
+							"path": ["videos", "{{videoId}}", "toggle-publish"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DELETE - Delete Video",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{userAToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/videos/{{videoId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["videos", "{{videoId}}"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Subscription APIs",
+			"item": [
+				{
+					"name": "POST - Toggle Subscription (Subscribe)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{userBToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/subscription/c/{{channelId}}/toggle",
+							"host": ["{{baseUrl}}"],
+							"path": ["subscription", "c", "{{channelId}}", "toggle"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET - Get Channel Subscribers",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{userAToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/subscription/c/{{channelId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["subscription", "c", "{{channelId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET - Get Subscribed Channels",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{userBToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/subscription/u/{{userBId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["subscription", "u", "{{userBId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "POST - Toggle Subscription (Unsubscribe)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{userBToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/subscription/c/{{channelId}}/toggle",
+							"host": ["{{baseUrl}}"],
+							"path": ["subscription", "c", "{{channelId}}", "toggle"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Error Scenario Tests",
+			"item": [
+				{
+					"name": "POST - Publish Video (No Auth)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "Test Video",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Test Description",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/videos/",
+							"host": ["{{baseUrl}}"],
+							"path": ["videos", ""]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET - Invalid Video ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{userAToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/videos/invalid-id",
+							"host": ["{{baseUrl}}"],
+							"path": ["videos", "invalid-id"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "POST - Subscribe to Own Channel",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{userAToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/subscription/c/{{channelId}}/toggle",
+							"host": ["{{baseUrl}}"],
+							"path": ["subscription", "c", "{{channelId}}", "toggle"]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
+

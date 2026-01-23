@@ -48,7 +48,7 @@
 // // because we didn't return any value from the function
 // // so the function will return undefined by default
 // // if we want to return a value from the function we should use the return keyword
-// // and we should assign the returned value to a variable like this : let result = sum1(
+// // and we should assign the returned value to a variable 
 
 
 // // NOTE !

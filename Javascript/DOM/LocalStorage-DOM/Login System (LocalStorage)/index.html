@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login System (LocalStorage)</title>
+    <style>
+        *{
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f0f0f0;
+            min-height: 100vh;
+            margin: 0;
+        }
+        form{
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 10px;
+            margin-top: 35px;
+            font-size: 20px;
+        }
+        fieldset {
+            border-radius: 10px;
+            padding: 40px;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 100%;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            font-size: 25px;
+        }
+        input[type="text"] {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        input[type="password"] {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        #btn{
+            flex: 1;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+        #btn:hover{
+            background-color: #0056b3;
+        }
+        #signup-btn{
+            flex: 1;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+
+        }
+        #signup-btn:hover{
+            background-color: #1e7e34;
+        }
+
+    </style>
+</head>
+<body>
+    <fieldset>
+        <legend id="form-title">Login Form</legend>
+        <form id="loginForm">
+            <div id="msg" style="display:none; background-color: #fb4a3d; color: white; padding: 7px; margin-bottom: 10px; border-radius: 5px; text-align: center;"> Invalid! Username and password</div>
+            <label for="username">Username:</label>
+            <input type="text" name="username" id="username" title="Enter your username" placeholder="Enter your username">
+            <label for="password">Password:</label>
+            <input type="password" name="password" id="password" title="Enter your password" placeholder="Enter your password">
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <input id="btn" title="Login-button" type="submit" value="Login">
+                <input id="signup-btn" title="Signup-button" type="submit" value="Signup">
+            </div>
+
+        </form>
+    </fieldset>
+    <script src="script.js"></script>
+</body>
+</html>
